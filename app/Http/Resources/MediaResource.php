@@ -15,7 +15,11 @@ class MediaResource extends JsonResource
             'type' => $this->type,
             'genre' => $this->genre,
             'description' => $this->description,
-            'image' => $this->image,
+
+            'image' => $this->image
+                ? asset('storage/' . $this->image)
+                : null,
+
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
 

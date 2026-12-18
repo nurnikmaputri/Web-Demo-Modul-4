@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Media;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\StoreMediaRequest;
 use App\Http\Requests\UpdateMediaRequest;
 use App\Http\Resources\MediaResource;
@@ -24,17 +25,24 @@ class MediaController extends Controller
         return MediaResource::collection($media);
     }
 
-    // Menambahkan media baru
+    // Menambahkan media baru beserta gambar
     public function store(StoreMediaRequest $request)
     {
-        $media = Media::create($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')
+                ->store('media', 'public');
+        }
+
+        $media = Media::create($data);
 
         return (new MediaResource($media))
             ->response()
             ->setStatusCode(201);
     }
 
-    // Menampilkan detail media beserta pengguna koleksinya
+    // Menampilkan detail media
     public function show(Media $media)
     {
         $media->load('users');
@@ -42,17 +50,34 @@ class MediaController extends Controller
         return new MediaResource($media);
     }
 
-    // Mengubah data media
-    public function update(UpdateMediaRequest $request, Media $media)
-    {
-        $media->update($request->validated());
+   public function update(UpdateMediaRequest $request, Media $media)
+{
+    $data = $request->validated();
 
-        return new MediaResource($media);
+    if ($request->hasFile('image')) {
+
+        // Hapus gambar lama jika tersedia
+        if ($media->image) {
+            Storage::disk('public')->delete($media->image);
+        }
+
+        // Simpan gambar baru
+        $data['image'] = $request->file('image')
+            ->store('media', 'public');
     }
+
+    $media->update($data);
+
+    return new MediaResource($media);
+}
 
     // Menghapus media
     public function destroy(Media $media)
     {
+        if ($media->image) {
+            Storage::disk('public')->delete($media->image);
+        }
+
         $media->delete();
 
         return response()->json([

@@ -1,66 +1,279 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+#  FlipPlay
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>Platform Katalog Media Hiburan Berbasis Web</strong>
 </p>
 
-## About Laravel
+<p align="center">
+  Aplikasi untuk menjelajahi, mencari, dan mengelola katalog anime, manga, drama, dan light novel.
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  <a href="https://github.com/nurnikmaputri/Web-Demo-Modul-4">GitHub Repository</a>
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tentang Project
 
-## Learning Laravel
+**FlipPlay** merupakan aplikasi katalog media hiburan berbasis web yang dikembangkan menggunakan Laravel dan MySQL.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Aplikasi ini menyediakan informasi berbagai jenis media hiburan, seperti anime, manga, drama, dan light novel. Pengguna dapat melihat daftar konten, mencari berdasarkan judul, serta melakukan filter berdasarkan tipe dan genre.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+FlipPlay juga memiliki sistem autentikasi menggunakan JSON Web Token (JWT) dan pembagian hak akses berdasarkan role, yaitu User dan Creator.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✨ Fitur Aplikasi
 
-## Laravel Sponsors
+### 1. Authentication
+- Registrasi akun baru.
+- Login dan logout.
+- Autentikasi menggunakan JSON Web Token (JWT).
+- Melihat informasi profil pengguna.
+- Penyimpanan token autentikasi pada sisi frontend.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Role Management
 
-### Premium Partners
+FlipPlay memiliki dua jenis role pengguna:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+| Role | Hak Akses |
+|---|---|
+| User | Melihat, mencari, dan memfilter konten. |
+| Creator | Mengelola konten melalui Creator Studio. |
 
-## Contributing
+### 3. Media Management
+- Menampilkan seluruh daftar konten.
+- Melihat detail konten.
+- Mencari konten berdasarkan judul.
+- Filter berdasarkan tipe konten.
+- Filter berdasarkan genre.
+- Menambahkan konten baru.
+- Mengedit informasi konten.
+- Menghapus konten.
+- Mengunggah gambar untuk konten.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Creator Studio
 
-## Code of Conduct
+Creator Studio merupakan halaman khusus creator untuk mengelola katalog media.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Fitur yang tersedia:
+- Tambah konten.
+- Edit konten.
+- Hapus konten.
+- Upload gambar.
+- Validasi input dan judul duplikat.
 
-## Security Vulnerabilities
+## Teknologi yang Digunakan
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Teknologi | Kegunaan |
+|---|---|
+| Laravel | Backend dan REST API |
+| PHP | Bahasa pemrograman backend |
+| MySQL | Database |
+| HTML | Struktur halaman |
+| CSS | Tampilan dan desain |
+| JavaScript | Interaksi frontend dan komunikasi API |
+| JWT | Autentikasi pengguna |
+| Postman | Pengujian API |
 
-## License
+## Jenis Konten
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+FlipPlay mendukung beberapa kategori media:
+
+- Anime
+- Manga
+- Drama
+- Light Novel
+
+## 🔗 API Endpoints
+
+Base URL:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+### Authentication
+
+| Method | Endpoint | Deskripsi | Akses |
+|---|---|---|---|
+| POST | `/auth/register` | Registrasi pengguna | Public |
+| POST | `/auth/login` | Login pengguna | Public |
+| POST | `/auth/logout` | Logout pengguna | Authenticated |
+| GET | `/auth/me` | Mendapatkan profil pengguna | Authenticated |
+
+### Media
+
+| Method | Endpoint | Deskripsi | Akses |
+|---|---|---|---|
+| GET | `/media` | Menampilkan seluruh konten | Public |
+| GET | `/media/{id}` | Menampilkan detail konten | Public |
+| POST | `/media` | Menambahkan konten | Creator |
+| PUT/PATCH | `/media/{id}` | Mengedit konten | Creator |
+| DELETE | `/media/{id}` | Menghapus konten | Creator |
+
+### Contoh Query Parameter
+
+Pencarian berdasarkan judul:
+
+```text
+GET /api/media?search=Naruto
+```
+
+Filter berdasarkan tipe:
+
+```text
+GET /api/media?type=anime
+```
+
+Filter berdasarkan genre:
+
+```text
+GET /api/media?genre=Action
+```
+
+**Catatan:** Endpoint yang memerlukan autentikasi menggunakan Bearer Token JWT pada header Authorization. Pengelolaan konten hanya dapat dilakukan oleh creator.
+
+## Instalasi dan Konfigurasi
+
+### Persyaratan
+
+Pastikan perangkat sudah memiliki:
+- PHP.
+- Composer.
+- MySQL.
+- Git.
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/nurnikmaputri/Web-Demo-Modul-4.git
+```
+
+### 2. Masuk ke Folder Project
+
+```bash
+cd Web-Demo-Modul-4
+```
+
+### 3. Install Dependency
+
+```bash
+composer install
+```
+
+### 4. Buat File Environment
+
+Salin `.env.example` menjadi `.env`.
+
+Pada Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 5. Konfigurasi Database
+
+Buat database dengan nama:
+
+```text
+flipplay_db
+```
+
+Kemudian sesuaikan konfigurasi pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=flipplay_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan username dan password dengan konfigurasi MySQL masing-masing.
+
+### 6. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 7. Generate JWT Secret
+
+```bash
+php artisan jwt:secret
+```
+
+Jalankan perintah ini jika package JWT sudah terpasang dan konfigurasi secret belum tersedia.
+
+### 8. Jalankan Migration
+
+```bash
+php artisan migrate
+```
+
+### 9. Hubungkan Storage
+
+```bash
+php artisan storage:link
+```
+
+### 10. Jalankan Laravel
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Pengujian Aplikasi
+
+Pengujian dilakukan menggunakan aplikasi FlipPlay dan Postman.
+
+Pengujian meliputi:
+
+1. Registrasi akun pengguna.
+2. Login dan logout.
+3. Pengambilan data seluruh konten.
+4. Pengambilan detail konten.
+5. Pencarian berdasarkan judul.
+6. Filter berdasarkan tipe dan genre.
+7. Penambahan konten oleh creator.
+8. Pengeditan konten oleh creator.
+9. Penghapusan konten oleh creator.
+10. Validasi input dan judul duplikat.
+11. Pengujian pembatasan akses berdasarkan role.
+
+## Keamanan dan Hak Akses
+
+FlipPlay menerapkan autentikasi JWT untuk endpoint yang membutuhkan login.
+
+Pembatasan hak akses dilakukan berdasarkan role pengguna:
+
+- User tidak dapat mengelola konten.
+- Creator dapat mengakses fitur pengelolaan konten.
+- Endpoint tambah, edit, dan hapus dilindungi middleware autentikasi dan role.
+
+## Informasi Project
+
+| Keterangan | Detail |
+|---|---|
+| Nama Project | FlipPlay |
+| Jenis Aplikasi | Web Application |
+| Backend | Laravel |
+| Database | MySQL |
+| Authentication | JWT |
+| Repository | [Web-Demo-Modul-4](https://github.com/nurnikmaputri/Web-Demo-Modul-4) |
+| Kegiatan | Demo Modul 6 Praktikum Pemrograman Web |
+
+## Developer
+
+Project ini dikembangkan sebagai bagian dari kegiatan Praktikum Pemrograman Web.
+
+---
+
+**FlipPlay — Explore Your Favorite Media!**

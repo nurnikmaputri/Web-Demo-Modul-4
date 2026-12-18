@@ -31,7 +31,7 @@ class UpdateMediaRequest extends FormRequest
             ],
             'genre' => 'sometimes|nullable|string|max:100',
             'description' => 'sometimes|nullable|string',
-            'image' => 'sometimes|nullable|string|max:255',
+            'image' => 'sometimes|nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
         ];
     }
 
@@ -41,6 +41,9 @@ class UpdateMediaRequest extends FormRequest
             'title.required' => 'Judul media wajib diisi.',
             'title.unique' => 'Judul media sudah digunakan.',
             'type.in' => 'Jenis media harus anime, manga, drama, atau light novel.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'image.max' => 'Ukuran gambar maksimal 10 MB.',
         ];
     }
 }
